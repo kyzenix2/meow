@@ -90,10 +90,19 @@ const fmtUsd = (n) => {
   if (n >= 1e3) return '$' + (n / 1e3).toFixed(1) + 'K';
   return '$' + n.toFixed(0);
 };
+const STATS_REFRESH_MS = 30000;
+let statsBusy = false;
+function markUpdated() {
+  const el = $('#stUpdated');
+  if (!el) return;
+  const t = new Date();
+  el.textContent = 'Updated ' + t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
 async function loadStats() {
-  if (!CONTRACT_ADDRESS) return;
+  if (!CONTRACT_ADDRESS || statsBusy) return;
+  statsBusy = true;
   try {
-    const r = await fetch(STATS_API, { cache: 'no-store' });
+    const r = await fetch(STATS_API + '?t=' + Date.now(), { cache: 'no-store' });
     const pairs = await r.json();
     if (!Array.isArray(pairs) || !pairs.length) return;
     pairs.sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0));
@@ -101,10 +110,15 @@ async function loadStats() {
     $('#stMcap').textContent = fmtUsd(p.marketCap ?? p.fdv);
     $('#stLiq').textContent = fmtUsd(p.liquidity?.usd);
     $('#stVol').textContent = fmtUsd(p.volume?.h24);
-    const dex = (p.dexId || 'uniswap');
-    $('#stDex').textContent = dex.charAt(0).toUpperCase() + dex.slice(1) + (p.labels?.[0] ? ' ' + p.labels[0].toUpperCase() : '');
     $$('[data-live]').forEach((e) => e.classList.add('live'));
-  } catch (e) { /* keep "—" */ }
+    markUpdated();
+  } catch (e) { /* keep the last good numbers */ }
+  finally { statsBusy = false; }
+}
+function startStatsRefresh() {
+  loadStats();
+  setInterval(() => { if (!document.hidden) loadStats(); }, STATS_REFRESH_MS);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadStats(); });
 }
 
 /* ── reveal on scroll ────────────────────────────────────── */
@@ -145,5 +159,5 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('[data-copy]').forEach((b) => b.addEventListener('click', () => copyCA(b)));
   $$('.is-soon').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
   $('#year').textContent = new Date().getFullYear();
-  nav(); lightbox(); reveal(); loadStats();
+  nav(); lightbox(); reveal(); startStatsRefresh();
 });
