@@ -2,9 +2,9 @@
 const TOKEN_NAME = 'MEOWL';
 const TICKER = '$MEOWL';
 const CHAIN = 'Ethereum';
-const CONTRACT_ADDRESS = '0x4DE9DF20a704B82b53FAe9bceB4f0e29620dDd11';
-const BUY_URL = 'https://app.uniswap.org/#/swap?inputCurrency=eth&outputCurrency=0x4DE9DF20a704B82b53FAe9bceB4f0e29620dDd11';
-const X_URL = 'https://x.com/Meowl_ethCat';
+const CONTRACT_ADDRESS = '0xA57b836Bf7A8A0fBCcCBfCa6a8Ca38fBBAe5E043';
+const BUY_URL = 'https://app.uniswap.org/#/swap?inputCurrency=eth&outputCurrency=0xA57b836Bf7A8A0fBCcCBfCa6a8Ca38fBBAe5E043';
+const X_URL = 'https://x.com/MEOWL_MEME';
 
 const CHART_URL = 'https://dexscreener.com/ethereum/' + CONTRACT_ADDRESS;
 const EXPLORER_URL = 'https://etherscan.io/token/' + CONTRACT_ADDRESS;
