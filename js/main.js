@@ -2,9 +2,9 @@
 const TOKEN_NAME = 'MEOWL';
 const TICKER = '$MEOWL';
 const CHAIN = 'Robinhood Chain';   // an Ethereum Layer 2 (chain ID 4663) — the CA below is NOT on Ethereum mainnet
-const CONTRACT_ADDRESS = '0x55cdc47ae80f030ce63ec4f5754ac4477d5bbe0a';
-const BUY_URL = 'https://app.uniswap.org/swap?chain=robinhood&inputCurrency=NATIVE&outputCurrency=0x55cdc47ae80f030ce63ec4f5754ac4477d5bbe0a';
-const X_URL = '';                  // empty -> X buttons are dimmed as "Coming soon"
+const CONTRACT_ADDRESS = '0x4de9df20a704b82b53fae9bceb4f0e29620ddd11';
+const BUY_URL = 'https://app.uniswap.org/swap?chain=robinhood&inputCurrency=NATIVE&outputCurrency=0x4de9df20a704b82b53fae9bceb4f0e29620ddd11';
+const X_URL = 'https://x.com/Meowl_ethCat';
 
 const CHART_URL = 'https://dexscreener.com/robinhood/' + CONTRACT_ADDRESS;
 const EXPLORER_URL = 'https://robinhoodchain.blockscout.com/token/' + CONTRACT_ADDRESS;
