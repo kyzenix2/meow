@@ -1,9 +1,9 @@
 /* ── site config ─────────────────────────────────────────── */
 const TOKEN_NAME = 'MEOWL';
 const TICKER = '$MEOWL';
-const CHAIN = 'Ethereum';
-const CONTRACT_ADDRESS = '0xA57b836Bf7A8A0fBCcCBfCa6a8Ca38fBBAe5E043';
-const BUY_URL = 'https://app.uniswap.org/#/swap?inputCurrency=eth&outputCurrency=0xA57b836Bf7A8A0fBCcCBfCa6a8Ca38fBBAe5E043';
+const CHAIN = 'Ethereum';   // Ethereum mainnet (chain ID 1)
+const CONTRACT_ADDRESS = '0xa57b836bf7a8a0fbcccbfca6a8ca38fbbae5e043';
+const BUY_URL = 'https://app.uniswap.org/swap?chain=ethereum&inputCurrency=NATIVE&outputCurrency=' + CONTRACT_ADDRESS;
 const X_URL = 'https://x.com/MEOWL_MEME';
 
 const CHART_URL = 'https://dexscreener.com/ethereum/' + CONTRACT_ADDRESS;
@@ -32,7 +32,7 @@ function applyConfig() {
   $$('.ca-box').forEach((b) => b.classList.toggle('is-empty', !hasCA));
   $$('[data-copy]').forEach((b) => (b.disabled = !hasCA));
 
-  const buy = BUY_URL || (hasCA ? `https://app.uniswap.org/#/swap?inputCurrency=eth&outputCurrency=${CONTRACT_ADDRESS}` : '');
+  const buy = BUY_URL || (hasCA ? `https://app.uniswap.org/swap?chain=ethereum&outputCurrency=${CONTRACT_ADDRESS}` : '');
   $$('[data-buy]').forEach((a) => {
     if (buy) { a.href = buy; a.target = '_blank'; a.rel = 'noopener'; }
     else { a.removeAttribute('href'); a.classList.add('is-soon'); a.setAttribute('aria-disabled', 'true'); }
@@ -79,7 +79,7 @@ function toast(msg) {
 
 /* ── marquee ─────────────────────────────────────────────── */
 function buildTape(el, items) {
-  const html = items.map((t) => `<span class="tape-item">${t}</span><svg class="tape-dot" aria-hidden="true"><use href="#i-paw"/></svg>`).join('');
+  const html = items.map((t) => `<span class="tape-item">${t}</span><svg class="tape-dot" aria-hidden="true"><use href="#i-eth"/></svg>`).join('');
   el.innerHTML = `<div class="tape-track">${html}${html}${html}${html}</div>`;
 }
 

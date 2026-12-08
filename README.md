@@ -1,5 +1,3 @@
-# MEOWL ($MEOWL) site
-Static site. Open index.html (or serve with `python3 -m http.server`). Config is at the top of js/main.js.
-Chain: Ethereum mainnet. CA: 0xA57b836Bf7A8A0fBCcCBfCa6a8Ca38fBBAe5E043.
-Mascot: assets/logo.png (the well-known "Meowl" cat-owl image, from ref/solana-meowl.png). Swap it if the team has its own logo, then re-run the asset script.
-Add X: set X_URL in js/main.js.
+# MEOWL (Ethereum) site
+Static site, Ethereum theme. Config at top of js/main.js. ref/, previews/, tools/ are not for deploy/zip.
+CA 0xa57b836bf7a8a0fbcccbfca6a8ca38fbbae5e043 - X https://x.com/MEOWL_MEME
