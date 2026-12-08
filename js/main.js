@@ -1,16 +1,16 @@
 /* ── site config ─────────────────────────────────────────── */
 const TOKEN_NAME = 'MEOWL';
 const TICKER = '$MEOWL';
-const CHAIN = 'Robinhood Chain';   // an Ethereum Layer 2 (chain ID 4663) — the CA below is NOT on Ethereum mainnet
-const CONTRACT_ADDRESS = '0x4de9df20a704b82b53fae9bceb4f0e29620ddd11';
-const BUY_URL = 'https://app.uniswap.org/swap?chain=robinhood&inputCurrency=NATIVE&outputCurrency=0x4de9df20a704b82b53fae9bceb4f0e29620ddd11';
+const CHAIN = 'Ethereum';
+const CONTRACT_ADDRESS = '0x4DE9DF20a704B82b53FAe9bceB4f0e29620dDd11';
+const BUY_URL = 'https://app.uniswap.org/#/swap?inputCurrency=eth&outputCurrency=0x4DE9DF20a704B82b53FAe9bceB4f0e29620dDd11';
 const X_URL = 'https://x.com/Meowl_ethCat';
 
-const CHART_URL = 'https://dexscreener.com/robinhood/' + CONTRACT_ADDRESS;
-const EXPLORER_URL = 'https://robinhoodchain.blockscout.com/token/' + CONTRACT_ADDRESS;
-const STATS_API = 'https://api.dexscreener.com/tokens/v1/robinhood/' + CONTRACT_ADDRESS;
+const CHART_URL = 'https://dexscreener.com/ethereum/' + CONTRACT_ADDRESS;
+const EXPLORER_URL = 'https://etherscan.io/token/' + CONTRACT_ADDRESS;
+const STATS_API = 'https://api.dexscreener.com/tokens/v1/ethereum/' + CONTRACT_ADDRESS;
 
-const TAPE_A = ['Half cat', 'Half owl', TICKER, 'Meow? Hoot?', 'Robinhood Chain', 'Whiskers + wings', TICKER];
+const TAPE_A = ['Half cat', 'Half owl', TICKER, 'Meow? Hoot?', 'Ethereum', 'Whiskers + wings', TICKER];
 const TAPE_B = ['Verify the CA', TICKER + ' · ' + CHAIN, 'Meme coin · not financial advice', 'Cat or owl? Yes.', 'Always DYOR'];
 
 /* ── helpers ─────────────────────────────────────────────── */
@@ -32,7 +32,7 @@ function applyConfig() {
   $$('.ca-box').forEach((b) => b.classList.toggle('is-empty', !hasCA));
   $$('[data-copy]').forEach((b) => (b.disabled = !hasCA));
 
-  const buy = BUY_URL || (hasCA ? `https://app.uniswap.org/swap?chain=robinhood&outputCurrency=${CONTRACT_ADDRESS}` : '');
+  const buy = BUY_URL || (hasCA ? `https://app.uniswap.org/#/swap?inputCurrency=eth&outputCurrency=${CONTRACT_ADDRESS}` : '');
   $$('[data-buy]').forEach((a) => {
     if (buy) { a.href = buy; a.target = '_blank'; a.rel = 'noopener'; }
     else { a.removeAttribute('href'); a.classList.add('is-soon'); a.setAttribute('aria-disabled', 'true'); }
